@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import avatar from '../assets/avatar.jpg';
+import * as si from 'simple-icons';
 import { site } from '../site';
 
 // Drop your PDF at public/resume.pdf and the Resume button appears.
@@ -71,13 +72,84 @@ const earlier = [
   ['Blinkit Sales Analysis', 'Sales dashboard', 'Power BI'],
 ];
 
-const skills = [
-  ['Languages', 'Python, SQL, JavaScript, C, C++'],
-  ['Backend', 'Flask, FastAPI, REST APIs, microservices, JWT, SQLAlchemy, Celery, asyncio'],
-  ['DevOps', 'Docker, Docker Compose, Kubernetes, GitHub Actions, Jenkins, Terraform, Argo CD, Nginx, Linux'],
-  ['Cloud', 'Google Cloud (Artifact Registry, Secret Manager, Cloud Logging, GKE), AWS (EC2, S3, Lambda)'],
-  ['Databases', 'PostgreSQL, ClickHouse, MongoDB, MySQL, Redis'],
-  ['Frontend', 'HTML, CSS, JavaScript, Bootstrap, Astro'],
+// [name, logo, used in production at work?]  Logos come from simple-icons and are inlined at build time.
+type Skill = [string, { path: string } | null, boolean];
+const skills: { group: string; note: string; items: Skill[] }[] = [
+  {
+    group: 'Backend',
+    note: 'Services and APIs I build',
+    items: [
+      ['Python', si.siPython, true],
+      ['FastAPI', si.siFastapi, true],
+      ['Flask', si.siFlask, true],
+      ['asyncio', null, true],
+      ['REST APIs', null, true],
+      ['Microservices', null, true],
+      ['SQLAlchemy', null, false],
+      ['Celery', si.siCelery, false],
+    ],
+  },
+  {
+    group: 'DevOps',
+    note: 'Getting code to production safely',
+    items: [
+      ['Docker', si.siDocker, true],
+      ['Docker Compose', si.siDocker, true],
+      ['GitHub Actions', si.siGithubactions, true],
+      ['Terraform', si.siTerraform, true],
+      ['Linux', si.siLinux, true],
+      ['Kubernetes', si.siKubernetes, false],
+      ['Argo CD', si.siArgo, false],
+      ['Jenkins', si.siJenkins, false],
+      ['Nginx', si.siNginx, false],
+    ],
+  },
+  {
+    group: 'Cloud',
+    note: 'Where it runs',
+    items: [
+      ['Google Cloud', si.siGooglecloud, true],
+      ['Artifact Registry', null, true],
+      ['Secret Manager', null, true],
+      ['Cloud Logging', null, true],
+      ['Workload Identity', null, true],
+      ['GKE', null, false],
+      ['AWS (EC2, S3, Lambda)', null, false],
+    ],
+  },
+  {
+    group: 'Databases',
+    note: 'From app data to billions of rows',
+    items: [
+      ['PostgreSQL', si.siPostgresql, true],
+      ['ClickHouse', si.siClickhouse, true],
+      ['MongoDB', si.siMongodb, true],
+      ['Redis', si.siRedis, false],
+      ['MySQL', null, false],
+    ],
+  },
+  {
+    group: 'Languages',
+    note: 'What I write',
+    items: [
+      ['Python', si.siPython, true],
+      ['SQL', null, true],
+      ['JavaScript', si.siJavascript, true],
+      ['C', si.siC, false],
+      ['C++', si.siCplusplus, false],
+    ],
+  },
+  {
+    group: 'Frontend',
+    note: 'Dashboards and this site',
+    items: [
+      ['HTML', si.siHtml5, true],
+      ['CSS', si.siCss, true],
+      ['JavaScript', si.siJavascript, true],
+      ['Astro', si.siAstro, false],
+      ['Bootstrap', si.siBootstrap, false],
+    ],
+  },
 ];
 ---
 
@@ -257,11 +329,31 @@ const skills = [
       <span class="label">~/skills</span>
       <h2 id="skills-title">What I work with</h2>
     </div>
-    <dl class="skills">
-      {skills.map(([group, items]) => (
-        <div class="skill-row"><dt>{group}</dt><dd>{items}</dd></div>
+    <p class="legend">
+      <span><i class="prod-dot"></i>Used in production at work</span>
+      <span><i class="prod-dot off"></i>Projects and training</span>
+    </p>
+    <div class="skills">
+      {skills.map(({ group, note, items }) => (
+        <div class="skill-group">
+          <h3>{group}</h3>
+          <p>{note}</p>
+          <ul>
+            {items.map(([name, logo, prod]) => (
+              <li class:list={{ prod }}>
+                {logo ? (
+                  <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d={logo.path} /></svg>
+                ) : (
+                  <span class="logo logo-none" aria-hidden="true"></span>
+                )}
+                {name}
+                {prod && <span class="sr-only">(used in production)</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
       ))}
-    </dl>
+    </div>
   </section>
 
   <!-- contact -->
@@ -272,8 +364,8 @@ const skills = [
       <p>Want to talk about backend systems, databases or deployments? Email is the quickest way to reach me.</p>
       <div class="actions">
         <a class="btn primary" href={`mailto:${site.email}`}><Icon name="mail" />{site.email}</a>
+        <button class="btn" type="button" data-copy={site.email}><Icon name="copy" /><span aria-live="polite">Copy email</span></button>
         <a class="btn" href={site.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" />LinkedIn</a>
-        <a class="btn" href={site.github} target="_blank" rel="noopener"><Icon name="github" />GitHub</a>
       </div>
     </div>
   </section>

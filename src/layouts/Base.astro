@@ -2,9 +2,7 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
-import { getImage } from 'astro:assets';
 import Icon from '../components/Icon.astro';
-import avatar from '../assets/avatar.jpg';
 import { site } from '../site';
 
 interface Props {
@@ -14,8 +12,21 @@ interface Props {
 
 const { title = `${site.name} | ${site.role}`, description = site.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const og = await getImage({ src: avatar, width: 600, format: 'jpg' });
-const ogImage = new URL(og.src, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+// Lets Google show a proper profile for searches of your name (home page only).
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: 'Software Developer',
+  worksFor: { '@type': 'Organization', name: 'Frautect Technologies' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Jaipur', addressCountry: 'IN' },
+  alumniOf: 'Arya College of Engineering & Research Center',
+  url: Astro.site?.href,
+  image: ogImage.href,
+  sameAs: [site.github, site.linkedin],
+  knowsAbout: ['Python', 'FastAPI', 'PostgreSQL', 'ClickHouse', 'Docker', 'Terraform', 'Google Cloud', 'CI/CD'],
+};
 const year = new Date().getFullYear();
 const links = [
   ['Work', '/#work'],
@@ -39,11 +50,15 @@ const links = [
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rahul Carpenter, Software Developer, Backend & DevOps" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0a0d12" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
     <script is:inline>
       if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
     </script>
@@ -94,6 +109,38 @@ const links = [
       });
       const menu = document.getElementById('menu');
       menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.hidePopover()));
+
+      // Highlight the nav link of the section on screen.
+      const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.nav a[href^="/#"]')];
+      const byId = new Map(navLinks.map((a) => [a.hash.slice(1), a]));
+      const spy = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            navLinks.forEach((a) => a.removeAttribute('aria-current'));
+            byId.get(e.target.id)?.setAttribute('aria-current', 'true');
+          }
+        },
+        { rootMargin: '-40% 0px -55% 0px' },
+      );
+      byId.forEach((_, id) => {
+        const el = document.getElementById(id);
+        if (el) spy.observe(el);
+      });
+
+      // "Copy email" button.
+      document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) =>
+        btn.addEventListener('click', async () => {
+          const label = btn.querySelector('span');
+          try {
+            await navigator.clipboard.writeText(btn.dataset.copy!);
+            if (label) label.textContent = 'Copied!';
+          } catch {
+            if (label) label.textContent = btn.dataset.copy!;
+          }
+          setTimeout(() => label && (label.textContent = 'Copy email'), 2000);
+        }),
+      );
     </script>
   </body>
 </html>

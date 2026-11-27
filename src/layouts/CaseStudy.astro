@@ -1,13 +1,21 @@
 ---
 import Base from './Base.astro';
+import Icon from '../components/Icon.astro';
 import { site } from '../site';
 
-const { frontmatter } = Astro.props;
+const { frontmatter, url } = Astro.props;
+
+// Loaded at render time (not import time) because these pages use this layout themselves.
+const all = (await Promise.all(Object.values(import.meta.glob<any>('../pages/work/*.md')).map((load) => load())))
+  .sort((a, b) => a.frontmatter.order - b.frontmatter.order);
+const here = all.findIndex((cs) => cs.frontmatter.order === frontmatter.order);
+const next = all[(here + 1) % all.length];
 ---
 
 <Base title={`${frontmatter.title} | ${site.name}`} description={frontmatter.summary}>
   <article class="cs">
     <a class="back" href="/#work">← All case studies</a>
+    <span class="label cs-label">Case study {String(here + 1).padStart(2, '0')} of {String(all.length).padStart(2, '0')}</span>
     <h1>{frontmatter.title}</h1>
     <p class="lead">{frontmatter.summary}</p>
     <div class="card cs-meta">
@@ -15,13 +23,17 @@ const { frontmatter } = Astro.props;
         <b>{frontmatter.metric}</b>
         <span>{frontmatter.metricLabel}</span>
       </div>
-      <ul class="chips">
-        {frontmatter.stack.map((s: string) => <li>{s}</li>)}
-      </ul>
+      <p class="tech">{frontmatter.stack.join(' · ')}</p>
     </div>
     <div class="prose">
       <slot />
     </div>
-    <p><a class="back" href="/#work">← Back to all case studies</a></p>
+    {next && next.url !== url && (
+      <a class="card next" href={next.url}>
+        <span class="label">Next case study</span>
+        <b>{next.frontmatter.title}</b>
+        <span class="more">{next.frontmatter.metric} <Icon name="arrow" size={15} /></span>
+      </a>
+    )}
   </article>
 </Base>
