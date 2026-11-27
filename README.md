@@ -1,70 +1,29 @@
-# Visit my portfolio website linked below:
+# Rahul Carpenter — portfolio
 
-Portfolio Website: <a href="https://manishcodes.netlify.app">Live Link</a>
+Live: https://heyrahull.netlify.app/
 
-## Available Scripts
+Static site built with [Astro](https://astro.build). No UI framework, no Tailwind: one stylesheet and almost no JavaScript (only the light/dark switch).
 
-In the project directory, you can run:
+## Run it
 
-### `npm start`
+```bash
+npm install
+npm run dev       # http://localhost:4321, reloads on save
+npm run build     # writes the site to dist/
+npm run preview   # serves dist/ to check the real build
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Where things are
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| To change | Edit |
+|---|---|
+| Name, email, GitHub, LinkedIn, page description | `src/site.ts` |
+| Home page text (impact numbers, experience, projects, skills) | the lists at the top of `src/pages/index.astro` |
+| Case studies | `src/pages/work/*.md` (add a file = add a case study; `order` sets its position) |
+| Colours, spacing, light theme | `src/styles/global.css` (variables at the top) |
+| Photo | `src/assets/avatar.jpg` |
+| Resume button | put the PDF at `public/resume.pdf`; the button appears on the next build |
 
-### `npm test`
+## Deploy
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Netlify builds every push to `main` using `netlify.toml` (`npm run build`, publish `dist`, Node 24).
