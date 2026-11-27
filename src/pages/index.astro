@@ -13,7 +13,15 @@ const caseStudies = Object.values(import.meta.glob<any>('./work/*.md', { eager: 
   (a, b) => a.frontmatter.order - b.frontmatter.order,
 );
 
-const stack = ['Python', 'PostgreSQL', 'ClickHouse', 'Docker', 'Terraform', 'Google Cloud'];
+// The platform I work on, kept general (no internal names).
+const pipeline = [
+  ['New SSL certificates', 'Certificate Transparency logs, streamed in'],
+  ['Domain store', 'ClickHouse · billions of records'],
+  ['Brand match', 'client keywords vs. lookalike domains'],
+  ['Light scan', 'DNS · HTTP · mail · parking'],
+  ['Deep scan', 'WHOIS · blacklists · redirects'],
+  ['Analyst decides', 'watch · block · allow'],
+];
 
 const areas = [
   ['Threat detection platform', 'Python services (Flask, FastAPI) that find new domains in SSL certificate logs and flag phishing sites, fake apps and brand impersonation.'],
@@ -42,7 +50,7 @@ const projects = [
       'Admin and agent roles: admins upload CSV/Excel leads and assign them; agents see only their own leads and log call outcomes and notes.',
       'JWT-secured REST APIs, background file processing with Celery and Redis, Docker image and Kubernetes manifests.',
     ],
-    stack: ['Python', 'Flask', 'PostgreSQL', 'Redis', 'Celery', 'Docker', 'Kubernetes'],
+    tech: 'Python · Flask · PostgreSQL · Redis · Celery · Docker · Kubernetes',
   },
   {
     name: 'Stock Portfolio Research Platform',
@@ -50,9 +58,9 @@ const projects = [
     text: 'Personal tool to track my portfolio and research Indian stocks.',
     points: [
       'Portfolio tracker with stock screening, price alerts and paper trading.',
-      'Past prices and dividends are never overwritten, so old evaluations only use data known at the time.',
+      'Past prices and dividends are never overwritten, so old evaluations only use data known at the time. 876 automated tests.',
     ],
-    stack: ['Python', 'SQL', '876 tests'],
+    tech: 'Python · SQL · automated testing',
   },
 ];
 
@@ -64,13 +72,13 @@ const earlier = [
 ];
 
 const skills = [
-  ['Languages', ['Python', 'SQL', 'JavaScript', 'C', 'C++']],
-  ['Backend', ['Flask', 'FastAPI', 'REST APIs', 'Microservices', 'JWT', 'SQLAlchemy', 'Celery', 'asyncio']],
-  ['DevOps', ['Docker', 'Docker Compose', 'Kubernetes', 'GitHub Actions', 'Jenkins', 'Terraform', 'Argo CD', 'Nginx', 'Linux']],
-  ['Cloud', ['Google Cloud', 'Artifact Registry', 'Secret Manager', 'Cloud Logging', 'GKE', 'AWS EC2', 'S3', 'Lambda']],
-  ['Databases', ['PostgreSQL', 'ClickHouse', 'MongoDB', 'MySQL', 'Redis']],
-  ['Frontend', ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'Astro']],
-] as const;
+  ['Languages', 'Python, SQL, JavaScript, C, C++'],
+  ['Backend', 'Flask, FastAPI, REST APIs, microservices, JWT, SQLAlchemy, Celery, asyncio'],
+  ['DevOps', 'Docker, Docker Compose, Kubernetes, GitHub Actions, Jenkins, Terraform, Argo CD, Nginx, Linux'],
+  ['Cloud', 'Google Cloud (Artifact Registry, Secret Manager, Cloud Logging, GKE), AWS (EC2, S3, Lambda)'],
+  ['Databases', 'PostgreSQL, ClickHouse, MongoDB, MySQL, Redis'],
+  ['Frontend', 'HTML, CSS, JavaScript, Bootstrap, Astro'],
+];
 ---
 
 <Base>
@@ -90,7 +98,6 @@ const skills = [
         I build and run the backend services and deployment pipelines behind a cyber-security platform that finds
         phishing domains, fake apps and brand impersonation.
       </p>
-      <ul class="chips hero-chips">{stack.map((s) => <li>{s}</li>)}</ul>
       <div class="actions">
         <a class="btn primary" href={`mailto:${site.email}`}><Icon name="mail" />Email me</a>
         {hasResume && <a class="btn" href="/resume.pdf" target="_blank" rel="noopener"><Icon name="file" />Resume</a>}
@@ -99,25 +106,21 @@ const skills = [
       </div>
     </div>
 
-    <div class="term-wrap">
-      <div class="term" role="img" aria-label="Terminal with quick facts: backend and DevOps engineer in Jaipur, Associate Full Stack Developer at Frautect Technologies, 12 services healthy, Smart India Hackathon 2022 winner">
-        <div class="term-bar"><i></i><i></i><i></i><em>rahul@prod: ~</em></div>
-        <pre><span class="p">$</span> <span class="c">whoami</span>
-backend &amp; devops engineer, Jaipur
-
-<span class="p">$</span> <span class="c">cat now.txt</span>
-Associate Full Stack Developer
-@ Frautect Technologies
-
-<span class="p">$</span> <span class="c">docker compose ps</span>
-<span class="ok">●</span> 12 services   running   healthy
-
-<span class="p">$</span> <span class="c">cat achievements.txt</span>
-Smart India Hackathon 2022 winner
-
-<span class="p">$</span> <span class="cursor"></span></pre>
+    <figure class="pipe">
+      <figcaption class="pipe-head"><span class="dot"></span>The pipeline I work on</figcaption>
+      <div class="pipe-track">
+        <span class="packet" aria-hidden="true"></span>
+        <ol class="pipe-steps">
+          {pipeline.map(([title, detail], i) => (
+            <li style={`--i: ${i}`}>
+              <span class="node" aria-hidden="true"></span>
+              <div><b>{title}</b><small>{detail}</small></div>
+            </li>
+          ))}
+        </ol>
       </div>
-    </div>
+      <p class="pipe-foot">Python · FastAPI · Flask · ClickHouse · PostgreSQL · Docker</p>
+    </figure>
   </div>
 
   <!-- impact -->
@@ -126,36 +129,35 @@ Smart India Hackathon 2022 winner
       <span class="label">~/impact</span>
       <h2 id="impact-title">At a glance</h2>
     </div>
-    <div class="bento">
-      <div class="tile wide">
-        <span class="tile-label">Dashboard query · 1.6M rows</span>
+    <div class="stats">
+      <div class="stat stat-main">
+        <span class="stat-label">Dashboard query · 1.6M rows</span>
         <b>38 s → 2.4 s</b>
+        <span class="stat-text">After I reworked the query behind it, with the same results.</span>
         <div class="bars" aria-hidden="true">
           <div class="bar"><span>before</span><i class="slow" style="--w: 100%"></i><em>38 s</em></div>
           <div class="bar"><span>after</span><i class="fast" style="--w: 6.3%"></i><em>2.4 s</em></div>
         </div>
       </div>
-      <div class="tile">
-        <span class="tile-label">Production services</span>
+      <div class="stat">
+        <span class="stat-label">Production services</span>
         <b>12</b>
-        <div class="lights" aria-hidden="true">{Array.from({ length: 12 }, () => <i></i>)}</div>
-        <span class="tile-text">On Docker Compose, health-checked, with automatic rollback.</span>
+        <span class="stat-text">On Docker Compose, with automatic rollback.</span>
       </div>
-      <div class="tile">
-        <span class="tile-label">Domain records</span>
+      <div class="stat">
+        <span class="stat-label">Domain records</span>
         <b>Billions</b>
-        <span class="tile-text">Searched in ClickHouse, behind the platform I work on.</span>
+        <span class="stat-text">Searched in ClickHouse.</span>
       </div>
-      <div class="tile">
-        <span class="tile-label">Microservices</span>
+      <div class="stat">
+        <span class="stat-label">Microservices</span>
         <b>8</b>
-        <span class="tile-text">Behind one API gateway, containerized and deployed through CI.</span>
+        <span class="stat-text">Behind one API gateway.</span>
       </div>
-      <div class="tile">
-        <span class="tile-label">Personal project</span>
+      <div class="stat">
+        <span class="stat-label">Automated tests</span>
         <b>876</b>
-        <code class="pass">===== 876 passed =====</code>
-        <span class="tile-text">Automated tests in my stock-research platform.</span>
+        <span class="stat-text">In my stock-research project.</span>
       </div>
     </div>
   </section>
@@ -176,7 +178,6 @@ Smart India Hackathon 2022 winner
           </span>
           <h3>{cs.frontmatter.title}</h3>
           <p>{cs.frontmatter.summary}</p>
-          <ul class="chips">{cs.frontmatter.stack.slice(0, 4).map((s: string) => <li>{s}</li>)}</ul>
           <span class="more">Read case study <Icon name="arrow" size={15} /></span>
         </a>
       ))}
@@ -208,8 +209,8 @@ Smart India Hackathon 2022 winner
           ))}
         </div>
       </div>
-      <aside class="card journey" aria-labelledby="journey-title">
-        <h3 id="journey-title">Journey</h3>
+      <aside class="journey" aria-labelledby="journey-title">
+        <h3 id="journey-title" class="sub-title">Journey</h3>
         <ol class="timeline">
           {journey.map(([when, what, where]) => (
             <li><time>{when}</time><b>{what}</b><span>{where}</span></li>
@@ -238,11 +239,11 @@ Smart India Hackathon 2022 winner
           </div>
           <p>{p.text}</p>
           <ul class="points">{p.points.map((pt) => <li>{pt}</li>)}</ul>
-          <ul class="chips">{p.stack.map((s) => <li>{s}</li>)}</ul>
+          <p class="tech">{p.tech}</p>
         </div>
       ))}
     </div>
-    <h3 class="sub-title">Earlier projects</h3>
+    <h3 class="sub-title earlier-title">Earlier projects</h3>
     <ul class="earlier">
       {earlier.map(([name, text, tech]) => (
         <li><b>{name}</b><span>{text}</span><small>{tech}</small></li>
@@ -256,14 +257,11 @@ Smart India Hackathon 2022 winner
       <span class="label">~/skills</span>
       <h2 id="skills-title">What I work with</h2>
     </div>
-    <div class="grid-3">
+    <dl class="skills">
       {skills.map(([group, items]) => (
-        <div class="card skill-card">
-          <h3>{group}</h3>
-          <ul class="chips lg">{items.map((s) => <li>{s}</li>)}</ul>
-        </div>
+        <div class="skill-row"><dt>{group}</dt><dd>{items}</dd></div>
       ))}
-    </div>
+    </dl>
   </section>
 
   <!-- contact -->

@@ -2,7 +2,7 @@
 
 Live: https://heyrahull.netlify.app/
 
-Static site built with [Astro](https://astro.build). No UI framework, no Tailwind: one stylesheet and almost no JavaScript (only the light/dark switch).
+Static site built with [Astro](https://astro.build). No UI framework, no Tailwind: one stylesheet and almost no JavaScript (only the light/dark switch and closing the phone menu). The pipeline animation is pure CSS.
 
 ## Run it
 
