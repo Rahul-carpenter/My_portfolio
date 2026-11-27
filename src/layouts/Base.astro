@@ -3,6 +3,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
+import Icon from '../components/Icon.astro';
 import avatar from '../assets/avatar.jpg';
 import { site } from '../site';
 
@@ -16,6 +17,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = await getImage({ src: avatar, width: 600, format: 'jpg' });
 const ogImage = new URL(og.src, Astro.site);
 const year = new Date().getFullYear();
+const links = [
+  ['Work', '/#work'],
+  ['Experience', '/#experience'],
+  ['Projects', '/#projects'],
+  ['Skills', '/#skills'],
+  ['Contact', '/#contact'],
+];
 ---
 
 <!doctype html>
@@ -41,31 +49,38 @@ const year = new Date().getFullYear();
     </script>
   </head>
   <body>
+    <a class="skip" href="#content">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="logo" href="/" aria-label="Home">~/rahul<span>_</span></a>
+        <a class="logo" href="/" aria-label="Rahul Carpenter, home">~/rahul<span>_</span></a>
         <nav class="nav" aria-label="Main">
-          <a href="/#work">Work</a>
-          <a href="/#experience">Experience</a>
-          <a href="/#projects">Projects</a>
-          <a href="/#skills">Skills</a>
-          <a href="/#contact">Contact</a>
-          <button class="theme-btn" type="button" aria-label="Switch light or dark theme" data-theme-toggle>
-            <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+          {links.map(([label, href]) => <a href={href}>{label}</a>)}
+          <button class="icon-btn" type="button" aria-label="Switch light or dark theme" data-theme-toggle>
+            <Icon name="moon" class="moon" />
+            <Icon name="sun" class="sun" />
+          </button>
+          <button class="icon-btn menu-btn" type="button" popovertarget="menu" aria-label="Open menu">
+            <Icon name="menu" />
           </button>
         </nav>
       </div>
     </header>
+    <div id="menu" class="menu" popover>
+      {links.map(([label, href]) => <a href={href}>{label}</a>)}
+    </div>
 
-    <main class="wrap">
+    <main id="content" class="wrap">
       <slot />
     </main>
 
     <footer class="site-footer">
       <div class="wrap">
         <span>© {year} {site.name}</span>
-        <span>Built with Astro · Hosted on Netlify</span>
+        <span class="footer-links">
+          <a href={`mailto:${site.email}`}>Email</a>
+          <a href={site.github} target="_blank" rel="noopener">GitHub</a>
+          <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        </span>
       </div>
     </footer>
 
@@ -77,6 +92,8 @@ const year = new Date().getFullYear();
         else delete root.dataset.theme;
         localStorage.setItem('theme', light ? 'light' : 'dark');
       });
+      const menu = document.getElementById('menu');
+      menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.hidePopover()));
     </script>
   </body>
 </html>

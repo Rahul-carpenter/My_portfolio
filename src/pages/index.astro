@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import avatar from '../assets/avatar.jpg';
 import { site } from '../site';
 
@@ -12,29 +13,23 @@ const caseStudies = Object.values(import.meta.glob<any>('./work/*.md', { eager: 
   (a, b) => a.frontmatter.order - b.frontmatter.order,
 );
 
-const impact = [
-  { big: '38 s → 2.4 s', text: 'Load time of a dashboard query over 1.6 million rows, after I reworked it.', wide: true },
-  { big: '12', text: 'production services moved to Docker Compose, every deploy health-checked with automatic rollback.' },
-  { big: 'Billions', text: 'of domain records in ClickHouse behind the search I work on.' },
-  { big: '8', text: 'microservices behind one API gateway that I containerized and deploy through CI.' },
-  { big: '876', text: 'automated tests in my personal stock-research project.' },
-];
+const stack = ['Python', 'PostgreSQL', 'ClickHouse', 'Docker', 'Terraform', 'Google Cloud'];
 
-const experience = [
-  ['Threat detection platform', 'backend services in Python (Flask, FastAPI) for a platform that finds new domains in SSL certificate logs and flags phishing sites, fake apps and brand impersonation, on ClickHouse (billions of records) and PostgreSQL.'],
-  ['Brand monitoring', 'features end to end, API and dashboard UI: a daily risk check that emails analysts when a domain turns critical, and one-click reporting of confirmed threats.'],
-  ['Performance', 'cut a dashboard query from about 38 s to 2.4 s on 1.6 million rows, and sped up search on the billion-row domain table with ClickHouse projections.'],
-  ['Domain Analysis API', 'containerized an API gateway with 8 microservices and own the parked-domain detection service (async Python).'],
-  ['Deployments', 'wrote Docker images for 15+ services, moved 12 production services to Docker Compose, and built GitHub Actions pipelines that deploy only what changed, health-check it and roll back automatically.'],
-  ['Cloud', 'images in Google Artifact Registry through Workload Identity Federation (no stored keys), cloud resources in Terraform checked on every pull request, Cloud Logging alerts and tested backup restores. Now designing the move to Kubernetes (GKE) with Argo CD.'],
+const areas = [
+  ['Threat detection platform', 'Python services (Flask, FastAPI) that find new domains in SSL certificate logs and flag phishing sites, fake apps and brand impersonation.'],
+  ['Brand monitoring', 'API and dashboard features end to end, including a daily risk alert to analysts and one-click reporting of confirmed threats.'],
+  ['Performance', 'Cut a dashboard query from 38 s to 2.4 s on 1.6M rows, and sped up search on a billion-row ClickHouse table with projections.'],
+  ['Domain Analysis API', 'Containerized an API gateway with 8 microservices; own the async parked-domain detection service.'],
+  ['Deployments', 'Docker images for 15+ services, 12 in production on Docker Compose, with CI that deploys only what changed and rolls back on failure.'],
+  ['Cloud & infrastructure', 'Artifact Registry through Workload Identity Federation, Terraform checked on every pull request, Cloud Logging alerts, tested backups. Kubernetes (GKE) next.'],
 ];
 
 const journey = [
-  ['2026', 'Joined', 'Frautect Technologies', 'as Associate Full Stack Developer'],
-  ['2024', 'Certificate,', 'DevOps & Cloud Computing', '(Upflairs)'],
-  ['2023', 'Training,', 'AWS Cloud', '(LinuxWorld Informatics)'],
-  ['2022', 'Winner,', 'Smart India Hackathon', '(hardware edition)'],
-  ['2021 – 2025', 'B.Tech,', 'Computer Science', '(Arya College of Engineering & Research Center, RTU)'],
+  ['2026', 'Associate Full Stack Developer', 'Frautect Technologies'],
+  ['2024', 'DevOps & Cloud Computing', 'Certificate, Upflairs'],
+  ['2023', 'AWS Cloud', 'Training, LinuxWorld Informatics'],
+  ['2022', 'Smart India Hackathon', 'Winner, hardware edition'],
+  ['2021 – 2025', 'B.Tech, Computer Science', 'Arya College of Engineering & Research Center (RTU)'],
 ];
 
 const projects = [
@@ -44,7 +39,7 @@ const projects = [
     href: 'https://educall-manager.onrender.com',
     text: 'Lead manager for student-admission calling teams.',
     points: [
-      'Admin and agent roles: admins upload CSV/Excel leads and assign them; agents see only their own leads and record call outcomes and notes.',
+      'Admin and agent roles: admins upload CSV/Excel leads and assign them; agents see only their own leads and log call outcomes and notes.',
       'JWT-secured REST APIs, background file processing with Celery and Redis, Docker image and Kubernetes manifests.',
     ],
     stack: ['Python', 'Flask', 'PostgreSQL', 'Redis', 'Celery', 'Docker', 'Kubernetes'],
@@ -55,17 +50,17 @@ const projects = [
     text: 'Personal tool to track my portfolio and research Indian stocks.',
     points: [
       'Portfolio tracker with stock screening, price alerts and paper trading.',
-      'Past prices and dividends are never overwritten, so old evaluations only use data known at the time; 876 automated tests.',
+      'Past prices and dividends are never overwritten, so old evaluations only use data known at the time.',
     ],
-    stack: ['Python', 'SQL', 'Automated testing'],
+    stack: ['Python', 'SQL', '876 tests'],
   },
 ];
 
 const earlier = [
-  ['CourierSathi', 'parcel booking site with WhatsApp alerts (Flask, MySQL)'],
-  ['Feature-Controlled Assistant', 'voice-controlled desktop assistant with AWS automation (Python, Boto3)'],
-  ['Lottery Probability Calculator', 'odds and return simulations (Streamlit, NumPy, Pandas)'],
-  ['Blinkit Sales Analysis', 'sales dashboard (Power BI)'],
+  ['CourierSathi', 'Parcel booking site with WhatsApp alerts', 'Flask · MySQL'],
+  ['Feature-Controlled Assistant', 'Voice-controlled desktop assistant with AWS automation', 'Python · Boto3'],
+  ['Lottery Probability Calculator', 'Odds and return simulations', 'Streamlit · Pandas'],
+  ['Blinkit Sales Analysis', 'Sales dashboard', 'Power BI'],
 ];
 
 const skills = [
@@ -83,30 +78,31 @@ const skills = [
   <div class="hero">
     <div>
       <div class="hero-id">
-        <Image class="avatar" src={avatar} alt="Photo of Rahul Carpenter" width={112} height={112} loading="eager" />
+        <Image class="avatar" src={avatar} alt="Photo of Rahul Carpenter" width={128} height={128} loading="eager" />
         <div>
-          <span class="label">~/about</span>
-          <span class="muted">Jaipur, India</span>
+          <p class="status"><span class="dot"></span>Building at Frautect Technologies</p>
+          <p class="loc">Jaipur, India</p>
         </div>
       </div>
       <h1>{site.name}</h1>
-      <p class="role">Software Developer, <strong>Backend & DevOps</strong></p>
+      <p class="role">Software Developer, <span class="grad">Backend &amp; DevOps</span></p>
       <p class="pitch">
         I build and run the backend services and deployment pipelines behind a cyber-security platform that finds
         phishing domains, fake apps and brand impersonation.
       </p>
-      <p class="stack-line">Python · PostgreSQL · ClickHouse · Docker · Terraform · Google Cloud</p>
+      <ul class="chips hero-chips">{stack.map((s) => <li>{s}</li>)}</ul>
       <div class="actions">
-        <a class="btn primary" href={`mailto:${site.email}`}>Email me</a>
-        {hasResume && <a class="btn" href="/resume.pdf" target="_blank" rel="noopener">Resume ↗</a>}
-        <a class="btn" href={site.github} target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn" href={site.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn primary" href={`mailto:${site.email}`}><Icon name="mail" />Email me</a>
+        {hasResume && <a class="btn" href="/resume.pdf" target="_blank" rel="noopener"><Icon name="file" />Resume</a>}
+        <a class="btn" href={site.github} target="_blank" rel="noopener"><Icon name="github" />GitHub</a>
+        <a class="btn" href={site.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" />LinkedIn</a>
       </div>
     </div>
 
-    <div class="term" aria-label="Quick facts about Rahul">
-      <div class="term-bar"><i></i><i></i><i></i><em>rahul@prod: ~</em></div>
-      <pre><span class="p">$</span> <span class="c">whoami</span>
+    <div class="term-wrap">
+      <div class="term" role="img" aria-label="Terminal with quick facts: backend and DevOps engineer in Jaipur, Associate Full Stack Developer at Frautect Technologies, 12 services healthy, Smart India Hackathon 2022 winner">
+        <div class="term-bar"><i></i><i></i><i></i><em>rahul@prod: ~</em></div>
+        <pre><span class="p">$</span> <span class="c">whoami</span>
 backend &amp; devops engineer, Jaipur
 
 <span class="p">$</span> <span class="c">cat now.txt</span>
@@ -120,6 +116,7 @@ Associate Full Stack Developer
 Smart India Hackathon 2022 winner
 
 <span class="p">$</span> <span class="cursor"></span></pre>
+      </div>
     </div>
   </div>
 
@@ -130,12 +127,36 @@ Smart India Hackathon 2022 winner
       <h2 id="impact-title">At a glance</h2>
     </div>
     <div class="bento">
-      {impact.map((t) => (
-        <div class:list={['tile', { wide: t.wide }]}>
-          <b>{t.big}</b>
-          <span>{t.text}</span>
+      <div class="tile wide">
+        <span class="tile-label">Dashboard query · 1.6M rows</span>
+        <b>38 s → 2.4 s</b>
+        <div class="bars" aria-hidden="true">
+          <div class="bar"><span>before</span><i class="slow" style="--w: 100%"></i><em>38 s</em></div>
+          <div class="bar"><span>after</span><i class="fast" style="--w: 6.3%"></i><em>2.4 s</em></div>
         </div>
-      ))}
+      </div>
+      <div class="tile">
+        <span class="tile-label">Production services</span>
+        <b>12</b>
+        <div class="lights" aria-hidden="true">{Array.from({ length: 12 }, () => <i></i>)}</div>
+        <span class="tile-text">On Docker Compose, health-checked, with automatic rollback.</span>
+      </div>
+      <div class="tile">
+        <span class="tile-label">Domain records</span>
+        <b>Billions</b>
+        <span class="tile-text">Searched in ClickHouse, behind the platform I work on.</span>
+      </div>
+      <div class="tile">
+        <span class="tile-label">Microservices</span>
+        <b>8</b>
+        <span class="tile-text">Behind one API gateway, containerized and deployed through CI.</span>
+      </div>
+      <div class="tile">
+        <span class="tile-label">Personal project</span>
+        <b>876</b>
+        <code class="pass">===== 876 passed =====</code>
+        <span class="tile-text">Automated tests in my stock-research platform.</span>
+      </div>
     </div>
   </section>
 
@@ -147,13 +168,16 @@ Smart India Hackathon 2022 winner
       <p>Real production problems I solved at work: what was wrong, what I did and what changed. Company details kept general.</p>
     </div>
     <div class="grid-3">
-      {caseStudies.map((cs) => (
+      {caseStudies.map((cs, i) => (
         <a class="card work-card" href={cs.url}>
-          <span class="metric">{cs.frontmatter.metric}</span>
+          <span class="card-top">
+            <span class="metric">{cs.frontmatter.metric}</span>
+            <span class="idx">0{i + 1}</span>
+          </span>
           <h3>{cs.frontmatter.title}</h3>
           <p>{cs.frontmatter.summary}</p>
           <ul class="chips">{cs.frontmatter.stack.slice(0, 4).map((s: string) => <li>{s}</li>)}</ul>
-          <span class="more">Read case study →</span>
+          <span class="more">Read case study <Icon name="arrow" size={15} /></span>
         </a>
       ))}
     </div>
@@ -165,20 +189,34 @@ Smart India Hackathon 2022 winner
       <span class="label">~/experience</span>
       <h2 id="experience-title">Experience</h2>
     </div>
-    <div class="card">
-      <div class="job-head">
-        <h3>Associate Full Stack Developer · Frautect Technologies</h3>
-        <span class="muted">Feb 2026 – Present · Jaipur</span>
+    <div class="exp-grid">
+      <div class="card job">
+        <div class="job-head">
+          <div>
+            <h3>Associate Full Stack Developer</h3>
+            <p class="company">Frautect Technologies · Jaipur</p>
+          </div>
+          <span class="date">Feb 2026 – Present</span>
+        </div>
+        <div class="areas">
+          {areas.map(([head, text], i) => (
+            <div class="area">
+              <span class="num">0{i + 1}</span>
+              <h4>{head}</h4>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
       </div>
-      <ul class="points">
-        {experience.map(([head, text]) => <li><strong>{head}:</strong> {text}</li>)}
-      </ul>
+      <aside class="card journey" aria-labelledby="journey-title">
+        <h3 id="journey-title">Journey</h3>
+        <ol class="timeline">
+          {journey.map(([when, what, where]) => (
+            <li><time>{when}</time><b>{what}</b><span>{where}</span></li>
+          ))}
+        </ol>
+      </aside>
     </div>
-    <ol class="timeline">
-      {journey.map(([when, pre, bold, post]) => (
-        <li><time>{when}</time>{pre} <b>{bold}</b> {post}</li>
-      ))}
-    </ol>
   </section>
 
   <!-- projects -->
@@ -192,7 +230,11 @@ Smart India Hackathon 2022 winner
         <div class="card project">
           <div class="proj-head">
             <h3>{p.name}</h3>
-            {p.href ? <a class="tag" href={p.href} target="_blank" rel="noopener">{p.tag} ↗</a> : <span class="tag">{p.tag}</span>}
+            {p.href ? (
+              <a class="tag" href={p.href} target="_blank" rel="noopener">{p.tag}<Icon name="external" size={12} /></a>
+            ) : (
+              <span class="tag muted-tag">{p.tag}</span>
+            )}
           </div>
           <p>{p.text}</p>
           <ul class="points">{p.points.map((pt) => <li>{pt}</li>)}</ul>
@@ -200,12 +242,12 @@ Smart India Hackathon 2022 winner
         </div>
       ))}
     </div>
-    <div class="earlier">
-      <h3>Earlier projects</h3>
-      <ul>
-        {earlier.map(([name, text]) => <li><b>{name}</b>: {text}</li>)}
-      </ul>
-    </div>
+    <h3 class="sub-title">Earlier projects</h3>
+    <ul class="earlier">
+      {earlier.map(([name, text, tech]) => (
+        <li><b>{name}</b><span>{text}</span><small>{tech}</small></li>
+      ))}
+    </ul>
   </section>
 
   <!-- skills -->
@@ -214,9 +256,9 @@ Smart India Hackathon 2022 winner
       <span class="label">~/skills</span>
       <h2 id="skills-title">What I work with</h2>
     </div>
-    <div>
+    <div class="grid-3">
       {skills.map(([group, items]) => (
-        <div class="skill-row">
+        <div class="card skill-card">
           <h3>{group}</h3>
           <ul class="chips lg">{items.map((s) => <li>{s}</li>)}</ul>
         </div>
@@ -231,9 +273,9 @@ Smart India Hackathon 2022 winner
       <h2 id="contact-title">Let's talk.</h2>
       <p>Want to talk about backend systems, databases or deployments? Email is the quickest way to reach me.</p>
       <div class="actions">
-        <a class="btn primary" href={`mailto:${site.email}`}>{site.email}</a>
-        <a class="btn" href={site.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn" href={site.github} target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn primary" href={`mailto:${site.email}`}><Icon name="mail" />{site.email}</a>
+        <a class="btn" href={site.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" />LinkedIn</a>
+        <a class="btn" href={site.github} target="_blank" rel="noopener"><Icon name="github" />GitHub</a>
       </div>
     </div>
   </section>
